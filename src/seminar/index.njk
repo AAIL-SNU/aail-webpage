@@ -8,7 +8,7 @@ navGroup: research
   <div class="container container-narrow">
     {{ macros.pageHeader('Research', 'AAI Seminar') }}
 
-    <div class="seminar-playlist fade-in">
+    <div class="seminar-playlist">
       <iframe src="{{ seminars.playlistUrl }}" title="AAI Seminar Playlist" frameborder="0"
         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
         allowfullscreen loading="lazy"></iframe>
@@ -16,7 +16,7 @@ navGroup: research
 
     <div class="seminar-list">
       {% for group in seminars.years %}
-      <div class="seminar-year-group fade-in">
+      <div class="seminar-year-group">
         <h3 class="seminar-year-label">{{ group.year }}</h3>
         {% for talk in group.talks %}
         <div class="seminar-item">

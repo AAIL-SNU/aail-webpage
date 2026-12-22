@@ -8,7 +8,7 @@ navGroup: board
   <div class="container">
     {{ macros.pageHeader('Board', 'Gallery') }}
 
-    <div class="pub-tabs fade-in">
+    <div class="pub-tabs">
       <a href="{{ '/news/' | url }}" class="pub-tab">News</a>
       <a href="{{ '/gallery/' | url }}" class="pub-tab active">Gallery</a>
     </div>
@@ -20,12 +20,12 @@ navGroup: board
       <div class="news-grid">
         {% for item in collections.gallery %}
         {% set dp = item.data.date | displayDate | splitFirst %}
-        <div class="news-card gallery-card fade-in" role="button" tabindex="0"
+        <div class="news-card gallery-card" role="button" tabindex="0"
              onclick="openGalleryModal({{ loop.index0 }})"
              onkeydown="if(event.key==='Enter')openGalleryModal({{ loop.index0 }})">
           <div class="news-card-img">
-            {% if item.data.cover %}
-              <img src="{{ ('/' ~ item.data.cover) | url }}" alt="{{ item.data.title }}" loading="lazy" />
+            {% if item.data.images | length %}
+              <img src="{{ ('/' ~ item.data.images[0]) | url }}" alt="{{ item.data.title }}" loading="lazy" />
             {% else %}
               <div class="news-card-placeholder"><span>{{ dp[0] }}</span><span>{{ dp[1] }}</span></div>
             {% endif %}

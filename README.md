@@ -60,19 +60,43 @@
 - 저자는 `성, 이름` 형식으로 쓰고 `and`로 구분합니다.
 - 키(`J_NCho_2026_Example`)는 파일 안에서 겹치지만 않으면 됩니다.
 
-### 뉴스 / 갤러리 추가
+### 뉴스 추가
 
-`src/data/news/` 또는 `src/data/gallery/`에 `.md` 파일을 새로 만들면 됩니다. 기존 파일을 복사해서 고치는 게 제일 편합니다.
+논문 게재, 수상, 강연, 새 멤버 같은 소식은 `src/data/news/`에 `.md` 파일로 추가합니다. 이미지는 넣지 않습니다. 메인에는 최신 10개의 제목만 표시되고, 누르면 News 페이지의 해당 글로 이동합니다.
 
 ```markdown
 ---
-title: IFAC WC 2026 Attendance
-cover: "images/gallery/ifac-2026-attendance.jpg"
-date: 2026-08-24
+title: New graduate students join AAIL
+month: Sep
+year: "2026"
+date: 2026-09-01
+---
+본문 (마크다운 링크 사용 가능)
+```
+
+### 갤러리 추가
+
+사진 위주의 연구실 활동은 `src/data/gallery/`에 `.md` 파일로 추가하고, 사진은 `images/gallery/` 아래 **`.md`와 같은 이름의 폴더**에 넣습니다. 폴더 안의 사진이 파일명 순서로 자동 표시되고, 첫 번째 사진이 커버로 쓰입니다.
+
+```
+src/data/gallery/2026-12-cdc-2026.md
+images/gallery/2026-12-cdc-2026/01.jpg   ← 커버
+images/gallery/2026-12-cdc-2026/02.jpg
+```
+
+```markdown
+---
+title: CDC 2026 Attendance
+date: 2026-12-14
 ---
 
-We attended IFAC WC 2026!
+We attended CDC 2026!
 ```
+
+- `jpg`, `png`, `webp`만 인식합니다. 아이폰 `HEIC` 사진은 변환해서 넣어주세요.
+- 커밋하기 전에 긴 변을 1600px 정도로 줄여주세요. Mac에서는 `sips -Z 1600 images/gallery/폴더명/*.jpg` (원본을 덮어씁니다).
+- 휴대폰 사진에는 촬영 위치(GPS)가 들어 있을 수 있으니 제거하고 올려주세요.
+- 순서를 직접 정하려면 `images:` 목록에 경로를 적으면 됩니다. 이 경우 폴더 대신 목록이 쓰입니다.
 
 ---
 

@@ -90,15 +90,9 @@ module.exports = function (eleventyConfig) {
   // Serialise to JSON for inline <script> injection
   eleventyConfig.addFilter("json", obj => JSON.stringify(obj));
 
-  // Build NEWS array for modal JS from the collection
-  eleventyConfig.addFilter("newsJson", collection =>
-    JSON.stringify((collection || []).map(item => ({
-      month: item.data.month,
-      year:  item.data.year,
-      title: item.data.title,
-      text:  decodeEntities((item.templateContent || "").replace(/<[^>]+>/g, "").trim()),
-      image: item.data.image || "",
-    })))
+  // Open links in rendered markdown in a new tab
+  eleventyConfig.addFilter("externalLinks", html =>
+    (html || "").replace(/<a href="http/g, '<a target="_blank" rel="noopener" href="http')
   );
 
   // Build GALLERY array for modal JS from the collection
@@ -106,13 +100,14 @@ module.exports = function (eleventyConfig) {
     JSON.stringify((collection || []).map(item => ({
       title: item.data.title,
       date:  formatDisplayDate(item.data.date),
-      cover: item.data.cover ? PATH_PREFIX + item.data.cover : "",
+      images: (item.data.images || []).map(src => PATH_PREFIX + src),
       body:  decodeEntities((item.templateContent || "").replace(/<[^>]+>/g, "").trim()),
     })))
   );
 
   // Drop cached src/lib modules so --serve picks up .bib / lib edits on rebuild.
   eleventyConfig.addWatchTarget("./src/lib/");
+  eleventyConfig.addWatchTarget("./images/gallery/");
   eleventyConfig.on("eleventy.before", () => {
     const libDir = require("path").join(__dirname, "src/lib") + require("path").sep;
     for (const k of Object.keys(require.cache)) if (k.startsWith(libDir)) delete require.cache[k];

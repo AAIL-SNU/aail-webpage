@@ -1,5 +1,5 @@
 {% macro pageHeader(kicker, title) %}
-<div class="section-header fade-in">
+<div class="section-header">
   <div class="section-header-text">
     <span class="section-kicker">{{ kicker }}</span>
     <h2 class="section-title">{{ title }}</h2>
@@ -43,7 +43,7 @@
 {% endmacro %}
 
 {% macro piSection(label, items) %}
-<div class="pi-section fade-in">
+<div class="pi-section">
   <div class="pi-section-label">{{ label | safe }}</div>
   <ul class="pi-section-list">
     {% for item in items %}
@@ -80,7 +80,7 @@
 {% endmacro %}
 
 {% macro pubItem(pub) %}
-<div class="pub-item fade-in" data-type="{{ pub.type }}">
+<div class="pub-item" data-type="{{ pub.type }}">
   <div class="pub-badge {{ pub.type }}">
     {%- if pub.type == 'journal' %}Journal
     {%- elif pub.type == 'conference' %}Conference
@@ -111,10 +111,10 @@
 
 {% macro projCards(list, filter) %}
 {% if list | length == 0 %}
-<p class="proj-empty fade-in">No {{ filter }} projects at this time.</p>
+<p class="proj-empty">No {{ filter }} projects at this time.</p>
 {% else %}
 {% for p in list %}
-<div class="proj-card fade-in" style="animation-delay:{{ loop.index0 * 60 }}ms">
+<div class="proj-card">
   <div class="proj-card-num">{{ loop.index | padNum }}</div>
   <div class="proj-card-body">
     <h3 class="proj-card-title">{{ p.title }}</h3>
@@ -129,4 +129,36 @@
 </div>
 {% endfor %}
 {% endif %}
+{% endmacro %}
+
+{# News rows, numbered down from `total`. With showBody the posts are shown in full;
+   otherwise each row is a title linking to its post on /news/. #}
+{% macro newsList(items, total, showBody) %}
+<div class="board-list">
+  <div class="board-list-header">
+    <span class="board-col-num">No.</span>
+    <span class="board-col-title">Title</span>
+    <span class="board-col-date">Date</span>
+  </div>
+  {% for item in items %}
+  {% if showBody %}
+  <article class="board-item" id="{{ item.fileSlug }}">
+    <div class="board-row">
+  {% else %}
+  <div class="board-item">
+    <a class="board-row" href="{{ '/news/' | url }}#{{ item.fileSlug }}">
+  {% endif %}
+      <span class="board-col-num">{{ total - loop.index0 }}</span>
+      <span class="board-col-title">{{ item.data.title }}</span>
+      <span class="board-col-date">{{ item.data.year }}-{{ item.data.month | monthNum }}</span>
+  {% if showBody %}
+    </div>
+    <div class="board-body">{{ item.templateContent | externalLinks | safe }}</div>
+  </article>
+  {% else %}
+    </a>
+  </div>
+  {% endif %}
+  {% endfor %}
+</div>
 {% endmacro %}
