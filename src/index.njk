@@ -2,6 +2,7 @@
 layout: base.njk
 title: "AAIL — Aerospace Autonomy and Intelligence Laboratory"
 ---
+{% import "macros.njk" as macros %}
 <!-- Hero -->
 <div id="hero">
   <canvas id="hero-canvas"></canvas>
@@ -28,21 +29,7 @@ title: "AAIL — Aerospace Autonomy and Intelligence Laboratory"
       <a href="{{ '/news/' | url }}" class="btn btn-outline">View All News →</a>
     </div>
     <div id="news-teaser">
-      {% set newsCount = collections.news | length %}
-      <div class="board-list">
-        <div class="board-list-header">
-          <span class="board-col-num">No.</span>
-          <span class="board-col-title">Title</span>
-          <span class="board-col-date">Date</span>
-        </div>
-        {% for item in collections.news | take(3) %}
-        <div class="board-row fade-in" onclick="openNewsModal({{ loop.index0 }})">
-          <span class="board-col-num">{{ newsCount - loop.index0 }}</span>
-          <span class="board-col-title">{{ item.data.title }}</span>
-          <span class="board-col-date">{{ item.data.year }}-{{ item.data.month | monthNum }}</span>
-        </div>
-        {% endfor %}
-      </div>
+      {{ macros.newsList(collections.news | take(10), collections.news | length) }}
     </div>
   </div>
 </section>

@@ -9,7 +9,7 @@ navGroup: about
   <div class="container">
     {{ macros.pageHeader('About', 'Professor') }}
 
-    <div class="pi-profile fade-in">
+    <div class="pi-profile">
       <div class="pi-profile-card">
         <div class="pi-avatar">
           <img src="{{ ('/' ~ prof.data.photo) | url }}" alt="Prof. {{ prof.data.name }}" class="pi-photo" loading="lazy"
@@ -28,7 +28,7 @@ navGroup: about
     </div>
 
     <div class="pi-sections">
-      <div class="pi-section fade-in">
+      <div class="pi-section">
         <div class="pi-section-label">Biography</div>
         <div class="pi-section-bio">
           <div class="pi-intro-bio">{{ prof.templateContent | safe }}</div>

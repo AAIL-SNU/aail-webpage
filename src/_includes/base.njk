@@ -159,7 +159,7 @@
     </svg>
   </button>
 
-  <!-- Gallery / News Modal -->
+  <!-- Gallery Modal -->
   <div class="gallery-modal" id="gallery-modal" aria-hidden="true">
     <div class="gallery-modal-backdrop" id="gallery-modal-backdrop"></div>
     <div class="gallery-modal-dialog">
@@ -168,7 +168,16 @@
           <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
         </svg>
       </button>
-      <div class="gallery-modal-img-wrap" id="gallery-modal-img-wrap"></div>
+      <div class="gallery-modal-media">
+        <div class="gallery-modal-img-wrap" id="gallery-modal-img-wrap"></div>
+        <button class="gallery-modal-nav prev" id="gallery-modal-prev" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="gallery-modal-nav next" id="gallery-modal-next" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <span class="gallery-modal-count" id="gallery-modal-count"></span>
+      </div>
       <div class="gallery-modal-info">
         <p class="gallery-modal-date" id="gallery-modal-date"></p>
         <h2 class="gallery-modal-title" id="gallery-modal-title"></h2>
@@ -179,8 +188,7 @@
 
   <!-- Inject data globals needed by script.js interaction logic -->
   <script>
-  const NEWS           = {{ collections.news | newsJson | safe }};
-  const GALLERY        = {{ collections.gallery | galleryJson | safe }};
+  const GALLERY = {{ collections.gallery | galleryJson | safe }};
   </script>
   <script src="{{ '/script.js' | url }}"></script>
 </body>
