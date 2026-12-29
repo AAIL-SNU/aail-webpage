@@ -12,7 +12,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "style.css":   "style.css"   });
   eleventyConfig.addPassthroughCopy({ "images":       "images"      });
   eleventyConfig.addPassthroughCopy({ "robots.txt":   "robots.txt"  });
-  eleventyConfig.addPassthroughCopy({ "sitemap.xml":  "sitemap.xml" });
 
   // ── Passthrough: interaction-only script ─────────────────────
   eleventyConfig.addPassthroughCopy({ "src/script.js": "script.js" });
@@ -86,6 +85,8 @@ module.exports = function (eleventyConfig) {
     return `${day}${suffix} ${month} ${year}`;
   }
   eleventyConfig.addFilter("displayDate", formatDisplayDate);
+  // "2026-12-14T00:00:00Z" -> "2026-12-14"
+  eleventyConfig.addFilter("isoDate", d => (d ? new Date(d).toISOString().slice(0, 10) : ""));
 
   // Serialise to JSON for inline <script> injection
   eleventyConfig.addFilter("json", obj => JSON.stringify(obj));

@@ -145,7 +145,7 @@
     <a class="board-row" href="{{ ('/news/' ~ item.fileSlug ~ '/') | url }}">
       <span class="board-col-num">{{ total - loop.index0 }}</span>
       <span class="board-col-title">{{ item.data.title }}</span>
-      <span class="board-col-date">{{ item.data.year }}-{{ item.data.month | monthNum }}</span>
+      <span class="board-col-date">{{ item.data.date | isoDate }}</span>
     </a>
   </div>
   {% endfor %}
