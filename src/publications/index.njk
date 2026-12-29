@@ -4,9 +4,9 @@ title: "Publications — AAIL"
 navGroup: research
 ---
 {% import "macros.njk" as macros %}
-<section class="section">
+{{ macros.pageBanner('Research', 'Publications') }}
+<section class="section section-after-space">
   <div class="container">
-    {{ macros.pageHeader('Research', 'Publications') }}
 
     <div class="pub-tabs">
       <button class="pub-tab active" data-filter="all">All</button>
@@ -16,6 +16,10 @@ navGroup: research
       <button class="pub-tab" data-filter="preprint">Preprint</button>
       <button class="pub-tab" data-filter="report">Technical Report</button>
       <button class="pub-tab" data-filter="thesis">Thesis</button>
+    </div>
+
+    <div class="pub-search-wrap">
+      <input type="search" id="pub-search" class="pub-search" placeholder="Search by title, author, or venue" aria-label="Search publications" />
     </div>
 
     <div class="pub-list" id="pub-list">

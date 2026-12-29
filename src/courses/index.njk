@@ -4,9 +4,9 @@ title: "Courses — AAIL"
 navGroup: about
 ---
 {% import "macros.njk" as macros %}
-<section class="section">
+{{ macros.pageBanner('About', 'Courses') }}
+<section class="section section-after-space">
   <div class="container">
-    {{ macros.pageHeader('About', 'Courses') }}
 
     {% for uni in courses %}
     <div class="course-uni">

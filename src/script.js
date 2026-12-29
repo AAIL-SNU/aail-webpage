@@ -153,11 +153,22 @@ if (canvas) {
 }
 
 // ── PUBLICATION FILTERING (year-groups now mix pub types) ──────
+let pubFilter = 'all';
 function applyPubFilter(filter) {
-  document.querySelectorAll('.pub-item').forEach(i =>
-    i.classList.toggle('hidden', filter !== 'all' && i.dataset.type !== filter));
+  if (filter !== undefined) pubFilter = filter;
+  const q = (document.getElementById('pub-search')?.value || '').trim().toLowerCase();
+  document.querySelectorAll('.pub-item').forEach(i => {
+    const typeOk = pubFilter === 'all' || i.dataset.type === pubFilter;
+    const textOk = !q || i.textContent.toLowerCase().includes(q);
+    i.classList.toggle('hidden', !(typeOk && textOk));
+  });
   document.querySelectorAll('.pub-year-group').forEach(g =>
     g.classList.toggle('hidden', !g.querySelector('.pub-item:not(.hidden)')));
+}
+
+function initPubSearch() {
+  const search = document.getElementById('pub-search');
+  if (search) search.addEventListener('input', () => applyPubFilter());
 }
 
 // ── PUBLICATION TABS ─────────────────────────────────────────
@@ -189,4 +200,5 @@ function initProjTabs() {
 
 // ── INITIAL SETUP ─────────────────────────────────────────────
 initPubTabs();
+initPubSearch();
 initProjTabs();

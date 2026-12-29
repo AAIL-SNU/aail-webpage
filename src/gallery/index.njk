@@ -4,9 +4,9 @@ title: "Gallery — AAIL"
 navGroup: board
 ---
 {% import "macros.njk" as macros %}
-<section class="section">
+{{ macros.pageBanner('Board', 'Gallery') }}
+<section class="section section-after-space">
   <div class="container">
-    {{ macros.pageHeader('Board', 'Gallery') }}
 
     <div class="pub-tabs">
       <a href="{{ '/news/' | url }}" class="pub-tab">News</a>

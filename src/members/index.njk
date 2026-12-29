@@ -4,9 +4,9 @@ title: "Members — AAIL"
 navGroup: about
 ---
 {% import "macros.njk" as macros %}
-<section class="section">
+{{ macros.pageBanner('About', 'Members') }}
+<section class="section section-after-space">
   <div class="container">
-    {{ macros.pageHeader('About', 'Members') }}
 
     <div id="students-container">
       {% set studentGroups = [

@@ -4,9 +4,9 @@ title: "Research Topics — AAIL"
 navGroup: research
 ---
 {% import "macros.njk" as macros %}
-<section class="section">
-  <div class="container container-narrow">
-    {{ macros.pageHeader('Research', 'Research Topics') }}
+{{ macros.pageBanner('Research', 'Research Topics') }}
+<section class="section section-after-space">
+  <div class="container">
 
     <div class="research-content">
       {{ collections.research[0].templateContent | safe }}

@@ -4,9 +4,9 @@ title: "Alumni — AAIL"
 navGroup: about
 ---
 {% import "macros.njk" as macros %}
-<section class="section">
+{{ macros.pageBanner('About', 'Alumni') }}
+<section class="section section-after-space">
   <div class="container">
-    {{ macros.pageHeader('About', 'Alumni') }}
 
     <div id="alumni-container">
       {% set alumniMembers = members.cranfield.phd %}

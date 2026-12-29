@@ -5,9 +5,9 @@ navGroup: about
 ---
 {% import "macros.njk" as macros %}
 {% set prof = collections.professorProfile[0] %}
-<section class="section">
+{{ macros.pageBanner('About', 'Professor') }}
+<section class="section section-after-space">
   <div class="container">
-    {{ macros.pageHeader('About', 'Professor') }}
 
     <div class="pi-profile">
       <div class="pi-profile-card">
