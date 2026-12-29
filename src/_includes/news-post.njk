@@ -1,0 +1,19 @@
+---
+layout: base.njk
+navGroup: board
+---
+{% import "macros.njk" as macros %}
+<section class="section">
+  <div class="container">
+    {{ macros.pageHeader('Board', 'News') }}
+
+    <article class="gallery-post">
+      <a class="gallery-post-back" href="{{ '/news/' | url }}">&larr; Back to News</a>
+
+      <p class="news-card-date">{{ page.date | displayDate }}</p>
+      <h1 class="gallery-post-title">{{ title }}</h1>
+
+      <div class="gallery-post-body">{{ content | externalLinks | safe }}</div>
+    </article>
+  </div>
+</section>

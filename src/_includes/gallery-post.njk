@@ -1,0 +1,29 @@
+---
+layout: base.njk
+navGroup: board
+---
+{% import "macros.njk" as macros %}
+<section class="section">
+  <div class="container">
+    {{ macros.pageHeader('Board', 'Gallery') }}
+
+    <article class="gallery-post">
+      <a class="gallery-post-back" href="{{ '/gallery/' | url }}">&larr; Back to Gallery</a>
+
+      <p class="news-card-date">{{ page.date | displayDate }}</p>
+      <h1 class="gallery-post-title">{{ title }}</h1>
+
+      {% if images | length %}
+      <div class="gallery-post-photos{{ ' single' if images | length == 1 }}">
+        {% for img in images %}
+        <a href="{{ ('/' ~ img) | url }}" target="_blank" rel="noopener">
+          <img src="{{ ('/' ~ img) | url }}" alt="{{ title }} ({{ loop.index }})" loading="lazy" />
+        </a>
+        {% endfor %}
+      </div>
+      {% endif %}
+
+      <div class="gallery-post-body">{{ content | externalLinks | safe }}</div>
+    </article>
+  </div>
+</section>

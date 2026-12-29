@@ -152,65 +152,6 @@ if (canvas) {
   drawCanvas();
 }
 
-// ── GALLERY MODAL ─────────────────────────────────────────────
-// GALLERY is injected as a global from the template
-
-let galleryItem  = null;
-let galleryPhoto = 0;
-
-function showGalleryPhoto(index) {
-  const count = galleryItem.images.length;
-  galleryPhoto = (index + count) % count;
-  const img = document.createElement('img');
-  img.src = galleryItem.images[galleryPhoto];
-  img.alt = galleryItem.title;
-  document.getElementById('gallery-modal-img-wrap').replaceChildren(img);
-  document.getElementById('gallery-modal-count').textContent = `${galleryPhoto + 1} / ${count}`;
-}
-
-function openGalleryModal(index) {
-  if (typeof GALLERY === 'undefined' || !GALLERY[index]) return;
-  galleryItem = GALLERY[index];
-  const modal = document.getElementById('gallery-modal');
-
-  if (galleryItem.images.length) {
-    showGalleryPhoto(0);
-  } else {
-    const parts = galleryItem.date.split(' ');
-    document.getElementById('gallery-modal-img-wrap').innerHTML =
-      `<div class="news-card-placeholder" style="width:100%;height:100%"><span>${parts[0]}</span><span>${parts.slice(1).join(' ')}</span></div>`;
-  }
-  modal.classList.toggle('multi', galleryItem.images.length > 1);
-
-  document.getElementById('gallery-modal-date').textContent  = galleryItem.date;
-  document.getElementById('gallery-modal-title').textContent = galleryItem.title;
-  document.getElementById('gallery-modal-text').textContent  = galleryItem.body;
-
-  modal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeGalleryModal() {
-  document.getElementById('gallery-modal').classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-function initGalleryModal() {
-  const modal = document.getElementById('gallery-modal');
-  if (!modal) return;
-  document.getElementById('gallery-modal-close').addEventListener('click', closeGalleryModal);
-  document.getElementById('gallery-modal-backdrop').addEventListener('click', closeGalleryModal);
-  document.getElementById('gallery-modal-prev').addEventListener('click', () => showGalleryPhoto(galleryPhoto - 1));
-  document.getElementById('gallery-modal-next').addEventListener('click', () => showGalleryPhoto(galleryPhoto + 1));
-  document.addEventListener('keydown', e => {
-    if (!modal.classList.contains('open')) return;
-    if (e.key === 'Escape') closeGalleryModal();
-    if (!modal.classList.contains('multi')) return;
-    if (e.key === 'ArrowLeft')  showGalleryPhoto(galleryPhoto - 1);
-    if (e.key === 'ArrowRight') showGalleryPhoto(galleryPhoto + 1);
-  });
-}
-
 // ── PUBLICATION FILTERING (year-groups now mix pub types) ──────
 function applyPubFilter(filter) {
   document.querySelectorAll('.pub-item').forEach(i =>
@@ -249,4 +190,3 @@ function initProjTabs() {
 // ── INITIAL SETUP ─────────────────────────────────────────────
 initPubTabs();
 initProjTabs();
-initGalleryModal();

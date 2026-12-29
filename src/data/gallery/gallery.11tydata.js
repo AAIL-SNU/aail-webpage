@@ -14,9 +14,11 @@ function folderImages(inputPath) {
     .map(f => `${dir}/${f}`);
 }
 
+// Each post gets its own page at /gallery/<file name>/, rendered by _includes/gallery-post.njk.
 module.exports = {
-  permalink: false,
+  layout: "gallery-post.njk",
   eleventyComputed: {
-    images: data => data.images && data.images.length ? data.images : folderImages(data.page.inputPath),
+    permalink: data => `/gallery/${data.page.fileSlug}/`,
+    images:    data => data.images && data.images.length ? data.images : folderImages(data.page.inputPath),
   },
 };

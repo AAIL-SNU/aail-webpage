@@ -133,7 +133,7 @@
 
 {# News rows, numbered down from `total`. With showBody the posts are shown in full;
    otherwise each row is a title linking to its post on /news/. #}
-{% macro newsList(items, total, showBody) %}
+{% macro newsList(items, total) %}
 <div class="board-list">
   <div class="board-list-header">
     <span class="board-col-num">No.</span>
@@ -141,24 +141,13 @@
     <span class="board-col-date">Date</span>
   </div>
   {% for item in items %}
-  {% if showBody %}
-  <article class="board-item" id="{{ item.fileSlug }}">
-    <div class="board-row">
-  {% else %}
   <div class="board-item">
-    <a class="board-row" href="{{ '/news/' | url }}#{{ item.fileSlug }}">
-  {% endif %}
+    <a class="board-row" href="{{ ('/news/' ~ item.fileSlug ~ '/') | url }}">
       <span class="board-col-num">{{ total - loop.index0 }}</span>
       <span class="board-col-title">{{ item.data.title }}</span>
       <span class="board-col-date">{{ item.data.year }}-{{ item.data.month | monthNum }}</span>
-  {% if showBody %}
-    </div>
-    <div class="board-body">{{ item.templateContent | externalLinks | safe }}</div>
-  </article>
-  {% else %}
     </a>
   </div>
-  {% endif %}
   {% endfor %}
 </div>
 {% endmacro %}

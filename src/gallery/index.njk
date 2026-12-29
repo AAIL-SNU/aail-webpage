@@ -20,9 +20,7 @@ navGroup: board
       <div class="news-grid">
         {% for item in collections.gallery %}
         {% set dp = item.data.date | displayDate | splitFirst %}
-        <div class="news-card gallery-card" role="button" tabindex="0"
-             onclick="openGalleryModal({{ loop.index0 }})"
-             onkeydown="if(event.key==='Enter')openGalleryModal({{ loop.index0 }})">
+        <a class="news-card gallery-card" href="{{ ('/gallery/' ~ item.fileSlug ~ '/') | url }}">
           <div class="news-card-img">
             {% if item.data.images | length %}
               <img src="{{ ('/' ~ item.data.images[0]) | url }}" alt="{{ item.data.title }}" loading="lazy" />
@@ -34,7 +32,7 @@ navGroup: board
             <p class="news-card-date">{{ item.data.date | displayDate }}</p>
             <p class="news-card-title">{{ item.data.title }}</p>
           </div>
-        </div>
+        </a>
         {% endfor %}
       </div>
       {% endif %}
